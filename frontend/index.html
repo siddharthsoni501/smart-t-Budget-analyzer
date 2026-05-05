@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartBudget – AI-Powered Budget Allocation</title>
+  <meta name="description" content="Make data-driven financial decisions with real-time macroeconomic indicators. Get AI-powered budget allocation tailored to inflation, GDP & interest rates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── NAVIGATION ─────────────────────────────────── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <span class="brand-name">SmartBudget<span class="brand-ai">AI</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#dashboard" class="nav-link active">Dashboard</a>
+      <a href="#indicators" class="nav-link">Indicators</a>
+      <a href="#advisor" class="nav-link">AI Advisor</a>
+    </div>
+    <div class="nav-status">
+      <div class="status-dot" id="apiStatusDot"></div>
+      <span class="status-text" id="apiStatusText">Connecting…</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ───────────────────────────────────────── -->
+<section class="hero" id="dashboard">
+  <div class="hero-bg">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <span class="hero-badge">
+      <span class="badge-dot"></span> AI-Powered Financial Intelligence
+    </span>
+    <h1 class="hero-title">
+      Smart Budget<br/><span class="gradient-text">That Thinks Like an Economist</span>
+    </h1>
+    <p class="hero-subtitle">
+      Real-time macroeconomic analysis meets machine learning to deliver
+      <strong>personalized budget allocations</strong> tailored to today's economic climate.
+    </p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" onclick="document.getElementById('incomeInput').focus()">
+        Start Analysing
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="btn btn-ghost" onclick="scrollTo({top:document.getElementById('indicators').offsetTop,behavior:'smooth'})">
+        Live Indicators
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── ECONOMIC INDICATORS ────────────────────────── -->
+<section class="section indicators-section" id="indicators">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Live Data</span>
+      <h2>Economic Indicators</h2>
+      <p>Real-world macroeconomic signals powering your budget analysis</p>
+    </div>
+    <div class="indicators-grid" id="indicatorsGrid">
+      <div class="indicator-card shimmer" id="card-inflation">
+        <div class="indicator-icon inflation-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="indicator-body">
+          <span class="indicator-label">Inflation Rate</span>
+          <div class="indicator-value" id="inflationVal">—</div>
+          <div class="indicator-bar-wrap"><div class="indicator-bar" id="inflationBar"></div></div>
+        </div>
+        <div class="indicator-badge" id="inflationBadge">—</div>
+      </div>
+
+      <div class="indicator-card shimmer" id="card-interest">
+        <div class="indicator-icon interest-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div class="indicator-body">
+          <span class="indicator-label">Interest Rate</span>
+          <div class="indicator-value" id="interestVal">—</div>
+          <div class="indicator-bar-wrap"><div class="indicator-bar" id="interestBar"></div></div>
+        </div>
+        <div class="indicator-badge" id="interestBadge">—</div>
+      </div>
+
+      <div class="indicator-card shimmer" id="card-gdp">
+        <div class="indicator-icon gdp-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="indicator-body">
+          <span class="indicator-label">GDP Growth</span>
+          <div class="indicator-value" id="gdpVal">—</div>
+          <div class="indicator-bar-wrap"><div class="indicator-bar" id="gdpBar"></div></div>
+        </div>
+        <div class="indicator-badge" id="gdpBadge">—</div>
+      </div>
+
+      <div class="indicator-card source-card shimmer" id="card-source">
+        <div class="indicator-icon source-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="indicator-body">
+          <span class="indicator-label">Data Source</span>
+          <div class="indicator-source-text" id="dataSource">Loading…</div>
+          <div class="indicator-updated" id="dataUpdated">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BUDGET CALCULATOR ──────────────────────────── -->
+<section class="section calculator-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Calculator</span>
+      <h2>Budget Allocation Engine</h2>
+      <p>Enter your details and let the AI do the heavy lifting</p>
+    </div>
+
+    <div class="calculator-layout">
+      <!-- INPUT PANEL -->
+      <div class="input-panel glass-card">
+        <h3 class="panel-title">Your Financial Profile</h3>
+
+        <!-- Income -->
+        <div class="form-group">
+          <label class="form-label" for="incomeInput">Monthly Income</label>
+          <div class="input-wrap">
+            <span class="input-prefix" id="currencyPrefix">₹</span>
+            <input type="number" id="incomeInput" class="form-input" placeholder="e.g. 50000" min="1" />
+          </div>
+        </div>
+
+        <!-- Currency -->
+        <div class="form-group">
+          <label class="form-label" for="currencySelect">Currency</label>
+          <select class="form-select" id="currencySelect">
+            <option value="₹">₹ Indian Rupee (INR)</option>
+            <option value="$">$ US Dollar (USD)</option>
+            <option value="€">€ Euro (EUR)</option>
+            <option value="£">£ British Pound (GBP)</option>
+          </select>
+        </div>
+
+        <!-- Risk Profile -->
+        <div class="form-group">
+          <label class="form-label">Risk Profile</label>
+          <div class="risk-selector" id="riskSelector">
+            <button class="risk-btn" data-risk="conservative" id="risk-conservative">🛡️ Conservative</button>
+            <button class="risk-btn active" data-risk="moderate" id="risk-moderate">⚖️ Moderate</button>
+            <button class="risk-btn" data-risk="aggressive" id="risk-aggressive">🚀 Aggressive</button>
+          </div>
+        </div>
+
+        <!-- Model Toggle -->
+        <div class="form-group">
+          <label class="form-label">Allocation Model</label>
+          <div class="toggle-wrap">
+            <button class="model-btn active" id="modelRule" onclick="setModel('rule')">
+              <span class="model-icon">🧮</span>
+              <div>
+                <div class="model-name">Rule-Based</div>
+                <div class="model-desc">Economic logic engine</div>
+              </div>
+            </button>
+            <button class="model-btn" id="modelML" onclick="setModel('ml')">
+              <span class="model-icon">🤖</span>
+              <div>
+                <div class="model-name">ML Model</div>
+                <div class="model-desc">Linear regression AI</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Financial Goals -->
+        <div class="form-group">
+          <label class="form-label">Financial Goals</label>
+          <div class="goals-grid">
+            <label class="goal-chip"><input type="checkbox" value="emergency_fund" checked /><span>🆘 Emergency Fund</span></label>
+            <label class="goal-chip"><input type="checkbox" value="retirement" checked /><span>🏖️ Retirement</span></label>
+            <label class="goal-chip"><input type="checkbox" value="house" /><span>🏠 Buy a House</span></label>
+            <label class="goal-chip"><input type="checkbox" value="stocks" /><span>📈 Stock Market</span></label>
+            <label class="goal-chip"><input type="checkbox" value="education" /><span>🎓 Education</span></label>
+            <label class="goal-chip"><input type="checkbox" value="travel" /><span>✈️ Travel</span></label>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="calculateBtn" onclick="calculateBudget()">
+          <span id="calcBtnText">Calculate Allocation</span>
+          <div class="spinner" id="calcSpinner" style="display:none"></div>
+        </button>
+      </div>
+
+      <!-- RESULTS PANEL -->
+      <div class="results-panel" id="resultsPanel">
+        <div class="results-empty" id="resultsEmpty">
+          <div class="empty-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <p>Enter your income and click <strong>Calculate Allocation</strong> to see your personalised budget breakdown.</p>
+        </div>
+
+        <div class="results-content" id="resultsContent" style="display:none">
+          <!-- Summary Cards -->
+          <div class="summary-row">
+            <div class="summary-card savings-card">
+              <div class="summary-label">💰 Savings</div>
+              <div class="summary-amount" id="resSavings">—</div>
+              <div class="summary-pct" id="resSavingsPct">—</div>
+            </div>
+            <div class="summary-card investment-card">
+              <div class="summary-label">📈 Investment</div>
+              <div class="summary-amount" id="resInvestment">—</div>
+              <div class="summary-pct" id="resInvestmentPct">—</div>
+            </div>
+            <div class="summary-card expenses-card">
+              <div class="summary-label">🏠 Expenses</div>
+              <div class="summary-amount" id="resExpenses">—</div>
+              <div class="summary-pct" id="resExpensesPct">—</div>
+            </div>
+          </div>
+
+          <!-- Donut Chart -->
+          <div class="chart-container glass-card">
+            <h4 class="chart-title">Allocation Breakdown</h4>
+            <div class="chart-wrap">
+              <canvas id="donutChart" width="220" height="220"></canvas>
+              <div class="chart-center" id="chartCenter">
+                <div class="chart-center-label">Total</div>
+                <div class="chart-center-amount" id="chartCenterAmount">—</div>
+              </div>
+            </div>
+            <div class="chart-legend" id="chartLegend"></div>
+          </div>
+
+          <!-- Bar Chart -->
+          <div class="chart-container glass-card">
+            <h4 class="chart-title">Monthly Budget Overview</h4>
+            <canvas id="barChart" width="400" height="200"></canvas>
+          </div>
+
+          <!-- Emergency Fund -->
+          <div class="emergency-card glass-card">
+            <div class="emergency-icon">🆘</div>
+            <div class="emergency-body">
+              <div class="emergency-title">Emergency Fund Target</div>
+              <div class="emergency-amount" id="resEmergency">—</div>
+              <div class="emergency-note">6 months of expenses</div>
+            </div>
+          </div>
+
+          <!-- Model Badge -->
+          <div class="model-badge-wrap">
+            <span class="model-badge" id="modelBadge">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AI ADVISOR ─────────────────────────────────── -->
+<section class="section advisor-section" id="advisor">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">AI Advisor</span>
+      <h2>Smart Suggestions</h2>
+      <p>Actionable insights powered by economic analysis</p>
+    </div>
+    <div class="suggestions-list" id="suggestionsList">
+      <div class="suggestions-placeholder">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <p>Run a budget calculation to get personalised AI suggestions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-name">SmartBudget<span class="brand-ai">AI</span></span>
+      <p>Data-driven financial decisions for a smarter tomorrow.</p>
+    </div>
+    <div class="footer-note">
+      <span>Powered by Python · Flask · Scikit-learn · Chart.js</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
